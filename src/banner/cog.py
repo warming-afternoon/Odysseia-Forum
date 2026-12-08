@@ -12,7 +12,7 @@ from banner.banner_service import BannerService
 from banner.views.banner_application_button_view import BannerApplicationButtonView
 from banner.views.review_view import ReviewView
 from banner.views.banner_status_view import BannerStatusView
-from shared.permissions import is_admin_or_bot_admin
+from shared.permissions import check_can_review_banner, is_admin_or_bot_admin
 from shared.safe_defer import safe_defer
 from shared.time_utils import utc_now
 
@@ -187,7 +187,7 @@ class BannerManagement(commands.Cog):
             )
 
     @banner_group.command(name="查看状态", description="查看Banner系统状态")
-    @is_admin_or_bot_admin()
+    @app_commands.check(check_can_review_banner)
     async def view_status(self, interaction: discord.Interaction):
         """查看Banner系统当前状态"""
         await safe_defer(interaction, ephemeral=True)
