@@ -291,7 +291,7 @@ async def login():
         "scope": "identify",
     }
 
-    auth_url = f"https://discord.com/api/oauth2/authorize?{urlencode(params)}"
+    auth_url = f"https://discord.com/oauth2/authorize?{urlencode(params)}"
     return RedirectResponse(url=auth_url, status_code=302)
 
 
@@ -595,7 +595,7 @@ async def login_dev():
         "scope": "identify",
     }
 
-    auth_url = f"https://discord.com/api/oauth2/authorize?{urlencode(params)}"
+    auth_url = f"https://discord.com/oauth2/authorize?{urlencode(params)}"
     return RedirectResponse(url=auth_url, status_code=302)
 
 
